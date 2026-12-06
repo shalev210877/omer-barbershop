@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>עומר ברברשופ - מספרת גברים בכפר יונה</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #1a1a1a; background: #fafafa; }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 100%; margin: 0 auto; padding: 0 1rem; }
+
+    /* Hero */
+    .hero { background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%); color: #fff; padding: 4rem 1rem; text-align: center; position: relative; overflow: hidden; }
+    .hero::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 36v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 6V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"); opacity: 0.5; }
+    .hero-content { position: relative; z-index: 1; }
+    .hero h1 { font-size: clamp(2rem, 8vw, 3.5rem); font-weight: 800; margin-bottom: 0.5rem; letter-spacing: -0.02em; }
+    .hero .tagline { font-size: clamp(1rem, 3vw, 1.25rem); color: #d4a574; font-weight: 500; margin-bottom: 2rem; }
+    .btn-whatsapp { display: inline-flex; align-items: center; gap: 0.75rem; background: #25D366; color: #fff; padding: 1rem 2rem; border-radius: 50px; font-size: 1.1rem; font-weight: 600; transition: transform 0.2s, box-shadow 0.2s; box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4); }
+    .btn-whatsapp:hover { transform: translateY(-2px); box-shadow: 0 6px 28px rgba(37, 211, 102, 0.5); }
+    .btn-whatsapp svg { width: 24px; height: 24px; }
+
+    /* Sections */
+    section { padding: 3rem 1rem; }
+    .section-title { text-align: center; font-size: clamp(1.5rem, 5vw, 2rem); font-weight: 700; margin-bottom: 2rem; color: #1a1a1a; position: relative; }
+    .section-title::after { content: ''; display: block; width: 60px; height: 3px; background: #d4a574; margin: 0.75rem auto 0; border-radius: 2px; }
+
+    /* Services */
+    .services { background: #fff; }
+    .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+    .service-card { background: #fafafa; border: 1px solid #eee; border-radius: 16px; padding: 1.5rem; transition: transform 0.2s, box-shadow 0.2s; }
+    .service-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.08); }
+    .service-icon { width: 56px; height: 56px; background: linear-gradient(135deg, #d4a574 0%, #c49564 100%); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 1rem; }
+    .service-icon svg { width: 28px; height: 28px; stroke: #fff; }
+    .service-name { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .service-desc { color: #666; font-size: 0.9rem; margin-bottom: 0.75rem; }
+    .service-price { font-size: 1.25rem; font-weight: 800; color: #1a1a1a; }
+
+    /* Hours & Location */
+    .info { background: #1a1a1a; color: #fff; }
+    .info .section-title { color: #fff; }
+    .info .section-title::after { background: #d4a574; }
+    .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; }
+    .info-card { text-align: center; }
+    .info-icon { width: 64px; height: 64px; background: rgba(212, 165, 116, 0.15); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; }
+    .info-icon svg { width: 28px; height: 28px; stroke: #d4a574; }
+    .info-card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.5rem; color: #d4a574; }
+    .info-card p { color: #ccc; font-size: 0.95rem; line-height: 1.8; }
+    .info-card a { color: #fff; transition: color 0.2s; }
+    .info-card a:hover { color: #d4a574; }
+
+    /* CTA */
+    .cta { background: linear-gradient(135deg, #d4a574 0%, #c49564 100%); text-align: center; padding: 3rem 1rem; }
+    .cta h2 { font-size: clamp(1.5rem, 5vw, 2rem); font-weight: 700; color: #1a1a1a; margin-bottom: 1rem; }
+    .cta p { color: #333; margin-bottom: 1.5rem; max-width: 500px; margin-left: auto; margin-right: auto; }
+    .btn-cta { display: inline-flex; align-items: center; gap: 0.75rem; background: #1a1a1a; color: #fff; padding: 1rem 2rem; border-radius: 50px; font-size: 1.1rem; font-weight: 600; transition: transform 0.2s, background 0.2s; }
+    .btn-cta:hover { background: #333; transform: translateY(-2px); }
+
+    /* Footer */
+    footer { background: #111; color: #888; text-align: center; padding: 2rem 1rem; font-size: 0.85rem; }
+
+    /* Responsive */
+    @media (max-width: 480px) {
+      .hero { padding: 3rem 1rem; }
+      section { padding: 2rem 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Hero -->
+  <header class="hero">
+    <div class="container hero-content">
+      <h1>עומר ברברשופ</h1>
+      <p class="tagline">מספרת גברים מקצועית בקניון הכפר, כפר יונה</p>
+      <a href="https://wa.me/972507994111" target="_blank" class="btn-whatsapp">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+        הזמן תור בוואטסאפ
+      </a>
+    </div>
+  </header>
+
+  <!-- Services -->
+  <section class="services">
+    <div class="container">
+      <h2 class="section-title">שירותים ומחירים</h2>
+      <div class="services-grid">
+        <article class="service-card">
+          <div class="service-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+          </div>
+          <h3 class="service-name">תספורת גברים</h3>
+          <p class="service-desc">תספורת קלאסית או מודרנית כולל עיצוב זקן</p>
+          <div class="service-price">₪80</div>
+        </article>
+        <article class="service-card">
+          <div class="service-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+          </div>
+          <h3 class="service-name">תספורת ילדים</h3>
+          <p class="service-desc">תספורת סבלנית ומותאמת לילדים עד גיל 12</p>
+          <div class="service-price">₪60</div>
+        </article>
+        <article class="service-card">
+          <div class="service-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+          </div>
+          <h3 class="service-name">עיצוב זקן</h3>
+          <p class="service-desc">גילוח מסורתי במכונה חמה + עיצוב וקיצוץ</p>
+          <div class="service-price">₪50</div>
+        </article>
+        <article class="service-card">
+          <div class="service-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>
+          </div>
+          <h3 class="service-name">תספורת + זקן</h3>
+          <p class="service-desc">חבילה משולבת: תספורת מלאה + עיצוב זקן</p>
+          <div class="service-price">₪110</div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Hours & Location -->
+  <section class="info">
+    <div class="container">
+      <h2 class="section-title">שעות פעילות ומיקום</h2>
+      <div class="info-grid">
+        <article class="info-card">
+          <div class="info-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+          </div>
+          <h3>שעות פתיחה</h3>
+          <p>א׳: 10:00–20:00<br>ב׳: 10:00–14:00<br>ג׳–ד׳: 10:00–20:00<br>ה׳: 10:00–20:00<br>ו׳: 08:00–13:00<br>ש׳: סגור</p>
+        </article>
+        <article class="info-card">
+          <div class="info-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+          </div>
+          <h3>כתובת</h3>
+          <p>קניון הכפר<br>רח׳ שרת 6<br>כפר יונה</p>
+          <p><a href="https://maps.app.goo.gl/omer-barbershop" target="_blank">פתח ב‑Waze / Google Maps</a></p>
+        </article>
+        <article class="info-card">
+          <div class="info-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+          </div>
+          <h3>הזמנה מהירה</h3>
+          <p>לחץ לכניסה לוואטסאפ<br>להזמנת תור מיידית</p>
+          <p><a href="https://wa.me/972507994111" target="_blank" style="color:#25D366;font-weight:600;">הודעה בוואטסאפ →</a></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta">
+    <div class="container">
+      <h2>מוכן לתספורת חדשה?</h2>
+      <p>בוא לחוות שירות מקצועי, אווירה נעימה ותוצאה שתשאיר אותך חוזר</p>
+      <a href="https://wa.me/972507994111" target="_blank" class="btn-cta">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+        הזמן עכשיו בוואטסאפ
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    <p>עומר ברברשופ • קניון הכפר, כפר יונה • 050-799-4111</p>
+    <p style="margin-top:0.5rem;">אתר דמו - נבנה ללא עלות לצורך הדגמה</p>
+  </footer>
+</body>
+</html>
